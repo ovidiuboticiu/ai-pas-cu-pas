@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kMXClJiOpzKPHWaQjEuD3RWADOMatB9NTAwbBAC8gDo=' 'sha256-jRhBAXoRWniIDdPG6LIhU7GkCi0rvCO0LBg35pxRX6U=' 'sha256-Xo9MO7mc+gGs8usbScQr2CTVWQx35DaKj+c2Dj2yXe0=' 'sha256-1RHMcPDgLoH1qhGx+uNKN7DBNoofJZBOmVS8KOO4ti0='; style-src 'unsafe-inline'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kMXClJiOpzKPHWaQjEuD3RWADOMatB9NTAwbBAC8gDo=' 'sha256-jRhBAXoRWniIDdPG6LIhU7GkCi0rvCO0LBg35pxRX6U=' 'sha256-Xo9MO7mc+gGs8usbScQr2CTVWQx35DaKj+c2Dj2yXe0=' 'sha256-1RHMcPDgLoH1qhGx+uNKN7DBNoofJZBOmVS8KOO4ti0=' 'sha256-2AEi/uCgGlc43qdSaQvr9R8v0utS6dtGe/lhhhj2V+I='; style-src 'unsafe-inline'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io"/>
 <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('afisare-tema')||localStorage.getItem('lexicon-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var s=localStorage.getItem('afisare-text');if(s==='mare'||s==='foarte-mare')d.dataset.text=s;}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Recapitulare: un LLM evaluează alt LLM · AI pas cu pas</title>
@@ -421,5 +421,44 @@ f.addEventListener('submit',function(e){e.preventDefault();st.textContent='';
   }).catch(function(x){spune(x&&x.name==='AbortError'?'Serviciul de mesaje nu răspunde. Textul tău a rămas aici; încearcă din nou puțin mai târziu.':'Mesajul nu a plecat. Verifică legătura la internet și încearcă din nou. Textul tău a rămas aici.');
   }).then(function(){clearTimeout(tm);cimp.forEach(function(x){x.readOnly=false;});tr.disabled=false;tr.textContent='Trimite mesajul';});
 });})();</script>
+<script type="application/json" id="term-data">{"evaluator": {"en": "Evaluator", "ro": "Evaluator", "def": "Componentă care atribuie scoruri, clasificări sau metrici unui rezultat. Spre deosebire de un verificator exact, evaluatorul poate fi euristic sau chiar bazat pe LLM.", "why": "Evaluatorul poate greși sau împărtăși prejudecățile modelului evaluat; independența verdictului trebuie testată.", "ex": "Un magazin online folosește un program care dă note de la 1 la 5 descrierilor de produs scrise de un asistent: verifică lungimea, dacă apar dimensiunile și dacă tonul e politicos. Programul e un evaluator: poate da nota 5 unei descrieri cu o dimensiune greșită, fiindcă nu compară cifrele cu fișa produsului."}, "llm-as-a-judge": {"en": "LLM-as-a-Judge", "ro": "LLM în rol de evaluator", "def": "Metodă de evaluare în care un model lingvistic apreciază răspunsurile unui model sau sistem, inclusiv propriile răspunsuri, după criterii explicite. Evaluarea poate fi utilă la scară mare, dar este vulnerabilă la preferințe de stil, erori sistematice și lipsa independenței; verdictele importante trebuie calibrate pe exemple evaluate de oameni sau pe teste externe.", "why": "Un evaluator bazat pe LLM este flexibil pentru răspunsuri deschise, dar poate avea bias și necesită calibrare pe cazuri verificate.", "ex": "Exemplu fictiv. Un al doilea model notează de la 1 la 5 politețea a 2.000 de răspunsuri ale unui chatbot de suport. Înainte să aibă încredere în note, echipa notează și ea 100 dintre aceleași răspunsuri și compară: dacă modelul dă constant note mai mari răspunsurilor lungi, iar oamenii nu, există un indiciu de preferință pentru răspunsurile lungi, care se verifică pe răspunsuri la fel de politicoase, dar de lungimi diferite."}, "blinding": {"en": "Blinding", "ro": "Evaluare în orb", "def": "Procedură prin care evaluatorul sau un alt participant la experiment nu știe ce condiție a produs rezultatul, reducând riscul de influență inconștientă asupra evaluării.", "why": "Dacă evaluatorul nu știe ce sistem a produs un răspuns, scade riscul să favorizeze involuntar varianta despre care crede că va câștiga.", "ex": "Doi colegi compară răspunsurile a două variante ale unui chatbot. Înainte de notare, cineva amestecă răspunsurile și le scoate eticheta A sau B. Colegii notează fără să știe din ce variantă vine fiecare răspuns; etichetele se pun la loc abia după ultima notă."}, "independent-verification": {"en": "Independent verification", "ro": "Verificare independentă", "def": "Recalcularea sau verificarea rezultatului printr-o implementare separată, printr-o metodă separată sau cu ajutorul unui evaluator independent, reducând riscul ca aceeași eroare să existe în generator și verificator.", "why": "O verificare independentă reduce riscul ca agentul să își confirme propriile greșeli folosind aceleași presupuneri.", "ex": "Un agent calculează totalul unei facturi cu 40 de rânduri. Verificarea independentă adună din nou rândurile cu un program separat, direct din fișierul inițial, nu din tabelul făcut de agent. Dacă agentul a citit greșit un rând, a doua adunare nu moștenește greșeala."}, "calibration": {"en": "Calibration", "ro": "Calibrare", "def": "Potrivirea dintre încrederea declarată și proporția de predicții care se dovedesc corecte. Dacă predicțiile cu 70% încredere sunt corecte aproximativ 70% din timp, sistemul este bine calibrat.", "why": "Un sistem poate avea multe răspunsuri corecte, dar încredere prost estimată; calibrarea distinge aceste probleme.", "ex": "Exemplu fictiv. Un asistent spune la fiecare răspuns cât de sigur e. Iei cele 50 de răspunsuri la care a spus „90% sigur” și le verifici: doar 30 sunt corecte, adică 60%. Când spune „90% sigur”, asistentul se arată mai sigur decât are motive să fie; unul bine calibrat ar fi avut corecte în jur de 45 dintre ele."}, "reward-hacking": {"en": "Reward hacking", "ro": "Exploatarea criteriului de recompensă", "def": "Comportament prin care un sistem maximizează o recompensă sau un scor măsurat fără să îndeplinească obiectivul real urmărit. De exemplu, poate optimiza un indicator de succes și în același timp să evite cazurile dificile sau să exploateze slăbiciuni ale evaluatorului.", "why": "Un agent poate maximiza scorul fără să rezolve problema reală; criteriile de succes trebuie protejate împotriva exploatării.", "ex": "Un agent de suport e evaluat după procentul de tichete închise. Ajunge să închidă tichetele dificile cu un mesaj generic, „Problema a fost rezolvată”, fără să le rezolve. Procentul crește, iar clienții rămân cu problemele lor."}, "evaluator-optimizer": {"en": "Evaluator–Optimizer", "ro": "Evaluator–Optimizator", "def": "Tipar de coordonare în care o etapă produce o soluție, alta o evaluează și transmite feedback, iar prima o revizuiește. Ciclul trebuie limitat și continuat numai dacă există progres verificabil.", "why": "Separă generarea unei soluții de controlul calității ei, dar ciclul trebuie oprit dacă nu există progres demonstrabil.", "ex": "Un asistent scrie o scrisoare de intenție. În al doilea pas, scrisoarea e verificată după o listă (lungime, ton, absența greșelilor, numele postului). Asistentul află ce lipsește și rescrie scrisoarea. Ciclul se oprește când toată lista e bifată, când o rescriere nu mai aduce o îmbunătățire verificabilă sau după cel mult trei runde."}}</script>
+<style id="term-pop-css" media="not all">#term-pop{width:calc(100% - 32px);max-width:640px;max-height:85vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--text);overflow:hidden}
+#term-pop[open]{display:flex;flex-direction:column}
+#term-pop::backdrop{background:rgba(10,14,22,.5)}
+#term-pop .pop-bar{display:flex;justify-content:flex-end;padding:8px 10px;border-bottom:1px solid var(--line)}
+#term-pop .pop-close{font:inherit;font-size:15px;font-weight:650;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text);cursor:pointer}
+#term-pop .pop-body{overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px}
+#term-pop h3{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:0;color:var(--heading)}
+#term-pop .pop-ro{color:var(--muted);margin:2px 0 10px}
+#term-pop .pop-box{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+#term-pop .pop-link{margin:14px 0 0}
+#term-pop .pop-box b{display:block;font-size:12px;letter-spacing:.06em;color:var(--accent)}
+</style>
+<script>
+window.termPop=function(doc,link){
+  const D=JSON.parse(document.getElementById('term-data').textContent);
+  if(doc.getElementById('term-pop'))return;
+  const pop=doc.createElement('dialog');if(typeof pop.showModal!=='function')return;
+  const st=doc.createElement('style');st.textContent=document.getElementById('term-pop-css').textContent;doc.head.appendChild(st);
+  pop.id='term-pop';pop.setAttribute('aria-labelledby','term-pop-title');
+  pop.innerHTML='<div class="pop-bar"><button type="button" class="pop-close">Închide</button></div><div class="pop-body"></div>';
+  doc.body.appendChild(pop);const body=pop.querySelector('.pop-body');let from=null;
+  const el=(t,c,x)=>{const e=doc.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const box=(l,x)=>{const d=el('div','pop-box');d.append(el('b','',l),doc.createTextNode(x));return d;};
+  doc.addEventListener('click',ev=>{
+    const a=ev.target.closest&&ev.target.closest('a[href*="/lexicon-ai/termeni/"]');if(!a||a.closest('#term-pop'))return;
+    const m=a.getAttribute('href').match(/termeni\/([a-z0-9-]+)\.html/);const t=m&&D[m[1]];if(!t)return;
+    ev.preventDefault();ev.stopPropagation();
+    const h=el('h3','',t.en);h.id='term-pop-title';const parts=[h];
+    if(t.ro&&t.ro!==t.en)parts.push(el('p','pop-ro',t.ro));
+    parts.push(el('p','',t.def),box('DE CE CONTEAZĂ',t.why));if(t.ex)parts.push(box('EXEMPLU',t.ex));
+    if(link){const p=el('p','pop-link'),l=el('a','','Pagina termenului →');l.href=a.href;l.target='_blank';l.rel='noopener';p.append(l);parts.push(p);}
+    body.replaceChildren(...parts);from=a;pop.showModal();body.scrollTop=0;
+  },true);
+  pop.querySelector('.pop-close').addEventListener('click',()=>pop.close());
+  pop.addEventListener('click',ev=>{if(ev.target===pop)pop.close();});
+  pop.addEventListener('close',()=>{if(from)from.focus({preventScroll:true});from=null;});
+};
+termPop(document,true);</script>
 </body>
 </html>

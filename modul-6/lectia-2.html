@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kMXClJiOpzKPHWaQjEuD3RWADOMatB9NTAwbBAC8gDo=' 'sha256-sGtlcMWexH7fDH3oZ0r+4R3R39oyVrEQj2ceVU/EKwM=' 'sha256-Xo9MO7mc+gGs8usbScQr2CTVWQx35DaKj+c2Dj2yXe0=' 'sha256-1RHMcPDgLoH1qhGx+uNKN7DBNoofJZBOmVS8KOO4ti0='; style-src 'unsafe-inline'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kMXClJiOpzKPHWaQjEuD3RWADOMatB9NTAwbBAC8gDo=' 'sha256-sGtlcMWexH7fDH3oZ0r+4R3R39oyVrEQj2ceVU/EKwM=' 'sha256-Xo9MO7mc+gGs8usbScQr2CTVWQx35DaKj+c2Dj2yXe0=' 'sha256-1RHMcPDgLoH1qhGx+uNKN7DBNoofJZBOmVS8KOO4ti0=' 'sha256-2AEi/uCgGlc43qdSaQvr9R8v0utS6dtGe/lhhhj2V+I='; style-src 'unsafe-inline'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io"/>
 <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('afisare-tema')||localStorage.getItem('lexicon-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var s=localStorage.getItem('afisare-text');if(s==='mare'||s==='foarte-mare')d.dataset.text=s;}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Cum găsește bucata potrivită · AI pas cu pas</title>
@@ -451,5 +451,44 @@ f.addEventListener('submit',function(e){e.preventDefault();st.textContent='';
   }).catch(function(x){spune(x&&x.name==='AbortError'?'Serviciul de mesaje nu răspunde. Textul tău a rămas aici; încearcă din nou puțin mai târziu.':'Mesajul nu a plecat. Verifică legătura la internet și încearcă din nou. Textul tău a rămas aici.');
   }).then(function(){clearTimeout(tm);cimp.forEach(function(x){x.readOnly=false;});tr.disabled=false;tr.textContent='Trimite mesajul';});
 });})();</script>
+<script type="application/json" id="term-data">{"chunk": {"en": "Chunk", "ro": "Fragment de text", "def": "Bucată de text folosită ca unitate de indexare și retrieval într-un sistem RAG. Dimensiunea și limitele chunkului afectează atât precizia căutării, cât și cantitatea de context utilă.", "why": "Dimensiunea fragmentului determină ce informație poate fi găsită și cât context ajunge la model în RAG.", "ex": "Un regulament intern de 40 de pagini e împărțit în fragmente de câte un paragraf. La întrebarea „Câte zile de concediu am?”, căutarea aduce doar cele două fragmente despre concediu, nu tot regulamentul."}, "chunking": {"en": "Chunking", "ro": "Fragmentare", "def": "Procesul de împărțire a documentelor în unități mai mici pentru indexare și recuperare. Poate fi pe lungime fixă, semantic, ierarhic sau după structură.", "why": "O fragmentare nepotrivită poate despărți dovada de contextul ei sau poate încărca inutil rezultatele căutării.", "ex": "Un contract poate fi împărțit la fiecare 500 de caractere sau la fiecare articol. Articolul 5 conține o regulă și, la final, excepția ei. La 500 de caractere, excepția poate ajunge în alt fragment decât regula; dacă împarți contractul pe articole, regula și excepția rămân împreună."}, "embedding": {"en": "Embedding", "ro": "Reprezentare vectorială", "def": "Vector numeric care reprezintă semantic text, imagine sau alt obiect. Obiectele cu sens apropiat tind să aibă vectori apropiați și pot fi recuperate prin căutare vectorială.", "why": "Datorită reprezentărilor vectoriale, un motor de căutare semantică poate găsi un paragraf despre „cheltuieli” chiar dacă întrebarea folosește „costuri”. Potrivirea semantică nu înseamnă automat că pasajul este corect sau relevant pentru întreaga întrebare.", "ex": "Într-un model de embedding care cunoaște bine româna, fraza „Cum îmi resetez parola?” și fraza „Am uitat parola contului” primesc de obicei vectori apropiați, deși au puține cuvinte comune. Fraza „Cât costă abonamentul?” primește un vector mai depărtat de ceilalți doi."}, "semantic-search": {"en": "Semantic search", "ro": "Căutare semantică", "def": "Recuperarea informațiilor prin estimarea relevanței în funcție de sensul interogării și al conținutului, nu exclusiv de coincidența exactă a cuvintelor. Poate utiliza reprezentări vectoriale și modele de rerangare, dar nu este sinonimă cu embeddingurile, o bază vectorială sau un sistem RAG.", "why": "Întrebarea „cum recapăt accesul la cont?” poate recupera instrucțiuni despre „resetarea parolei”, chiar fără aceleași cuvinte. Pentru identificarea exactă a unui cod de eroare, însă, potrivirea lexicală poate fi esențială; relevanța semantică singură nu garantează răspunsul potrivit.", "ex": "Un angajat caută în documentele firmei „cât timp pot sta acasă după nașterea copilului”. Căutarea semantică găsește articolul despre concediul de maternitate și paternitate, deși cuvintele diferă; o căutare strictă după cuvinte l-ar putea rata."}, "hybrid-search": {"en": "Hybrid search", "ro": "Căutare hibridă", "def": "Combinarea căutării lexicale, de exemplu BM25, cu căutarea vectorială semantică. Este utilă când unele întrebări depind de cuvinte exacte, iar altele de sens.", "why": "Combinarea căutării lexicale și semantice poate recupera atât denumiri exacte, cât și exprimări diferite ale aceleiași idei.", "ex": "Într-o bază cu fișe tehnice, căutarea „cod eroare E47” are nevoie de potrivirea exactă a lui „E47”, pe care o dă căutarea lexicală. Căutarea „mașina nu mai stoarce rufele” are nevoie de sens, fiindcă în fișă scrie „defect la centrifugare”. Căutarea hibridă le combină pe amândouă."}}</script>
+<style id="term-pop-css" media="not all">#term-pop{width:calc(100% - 32px);max-width:640px;max-height:85vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--text);overflow:hidden}
+#term-pop[open]{display:flex;flex-direction:column}
+#term-pop::backdrop{background:rgba(10,14,22,.5)}
+#term-pop .pop-bar{display:flex;justify-content:flex-end;padding:8px 10px;border-bottom:1px solid var(--line)}
+#term-pop .pop-close{font:inherit;font-size:15px;font-weight:650;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text);cursor:pointer}
+#term-pop .pop-body{overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px}
+#term-pop h3{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:0;color:var(--heading)}
+#term-pop .pop-ro{color:var(--muted);margin:2px 0 10px}
+#term-pop .pop-box{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+#term-pop .pop-link{margin:14px 0 0}
+#term-pop .pop-box b{display:block;font-size:12px;letter-spacing:.06em;color:var(--accent)}
+</style>
+<script>
+window.termPop=function(doc,link){
+  const D=JSON.parse(document.getElementById('term-data').textContent);
+  if(doc.getElementById('term-pop'))return;
+  const pop=doc.createElement('dialog');if(typeof pop.showModal!=='function')return;
+  const st=doc.createElement('style');st.textContent=document.getElementById('term-pop-css').textContent;doc.head.appendChild(st);
+  pop.id='term-pop';pop.setAttribute('aria-labelledby','term-pop-title');
+  pop.innerHTML='<div class="pop-bar"><button type="button" class="pop-close">Închide</button></div><div class="pop-body"></div>';
+  doc.body.appendChild(pop);const body=pop.querySelector('.pop-body');let from=null;
+  const el=(t,c,x)=>{const e=doc.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const box=(l,x)=>{const d=el('div','pop-box');d.append(el('b','',l),doc.createTextNode(x));return d;};
+  doc.addEventListener('click',ev=>{
+    const a=ev.target.closest&&ev.target.closest('a[href*="/lexicon-ai/termeni/"]');if(!a||a.closest('#term-pop'))return;
+    const m=a.getAttribute('href').match(/termeni\/([a-z0-9-]+)\.html/);const t=m&&D[m[1]];if(!t)return;
+    ev.preventDefault();ev.stopPropagation();
+    const h=el('h3','',t.en);h.id='term-pop-title';const parts=[h];
+    if(t.ro&&t.ro!==t.en)parts.push(el('p','pop-ro',t.ro));
+    parts.push(el('p','',t.def),box('DE CE CONTEAZĂ',t.why));if(t.ex)parts.push(box('EXEMPLU',t.ex));
+    if(link){const p=el('p','pop-link'),l=el('a','','Pagina termenului →');l.href=a.href;l.target='_blank';l.rel='noopener';p.append(l);parts.push(p);}
+    body.replaceChildren(...parts);from=a;pop.showModal();body.scrollTop=0;
+  },true);
+  pop.querySelector('.pop-close').addEventListener('click',()=>pop.close());
+  pop.addEventListener('click',ev=>{if(ev.target===pop)pop.close();});
+  pop.addEventListener('close',()=>{if(from)from.focus({preventScroll:true});from=null;});
+};
+termPop(document,true);</script>
 </body>
 </html>
