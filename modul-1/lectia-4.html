@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kMXClJiOpzKPHWaQjEuD3RWADOMatB9NTAwbBAC8gDo=' 'sha256-D6yt2MxRmxuLVXQPmdmQZYzsjlmXej0tf2xuPz260pI=' 'sha256-Xo9MO7mc+gGs8usbScQr2CTVWQx35DaKj+c2Dj2yXe0=' 'sha256-1RHMcPDgLoH1qhGx+uNKN7DBNoofJZBOmVS8KOO4ti0=' 'sha256-2AEi/uCgGlc43qdSaQvr9R8v0utS6dtGe/lhhhj2V+I=' 'sha256-g/2555UTlGG1bFqPD1oCEZhW8lHHwu+Af4wkzZUUCF8='; style-src 'unsafe-inline'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kMXClJiOpzKPHWaQjEuD3RWADOMatB9NTAwbBAC8gDo=' 'sha256-X5ZAsB+yJk2mTOkwYihdfntkWhkBTSCSFFFCePap8To=' 'sha256-Xo9MO7mc+gGs8usbScQr2CTVWQx35DaKj+c2Dj2yXe0=' 'sha256-1RHMcPDgLoH1qhGx+uNKN7DBNoofJZBOmVS8KOO4ti0=' 'sha256-2AEi/uCgGlc43qdSaQvr9R8v0utS6dtGe/lhhhj2V+I=' 'sha256-g/2555UTlGG1bFqPD1oCEZhW8lHHwu+Af4wkzZUUCF8='; style-src 'unsafe-inline'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io"/>
 <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('afisare-tema')||localStorage.getItem('lexicon-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var s=localStorage.getItem('afisare-text');if(s==='mare'||s==='foarte-mare')d.dataset.text=s;}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Ce se întâmplă când îl folosești · AI pas cu pas</title>
@@ -339,7 +339,7 @@ html[data-text="foarte-mare"]{zoom:1.25}
   const QUIZ=[
     {q:'Ce este inferența?',o:['Antrenarea modelului pe date noi.','Rularea unui model deja antrenat.','Căutarea informațiilor pe internet de către model.'],a:1,why:'Inferența are loc la fiecare folosire. Antrenarea s-a făcut înainte, separat.'},
     {q:'Îi explici unui chatbot o greșeală, iar el o corectează. Mâine, într-o conversație nouă, ce se poate întâmpla?',o:['Poate repeta greșeala: modelul nu s-a schimbat.','Nimic rău: modelul a învățat definitiv corectura.'],a:0,why:'În timpul conversației, valorile modelului nu se schimbă. Corectura contează doar în conversația aceea, în afară de cazul în care aplicația are o memorie separată care o păstrează.'},
-    {q:'Ce înseamnă „predicție” în AI?',o:['Ce produce modelul pentru o intrare.','Prezicerea viitorului, pe baza datelor din trecut.','Un răspuns garantat corect.'],a:0,why:'Predicția e cel mai potrivit răspuns estimat de model. Poate fi plauzibilă și totuși greșită.'}
+    {q:'Ce înseamnă „predicție” în AI?',o:['Ce produce modelul pentru o intrare.','Doar prezicerea evenimentelor viitoare.','Un răspuns garantat corect.'],a:0,why:'Predicția e cel mai potrivit răspuns estimat de model. Poate fi plauzibilă și totuși greșită.'}
   ];
   const qh=document.getElementById('quiz');let qa=0;
   QUIZ.forEach((c,n)=>{
