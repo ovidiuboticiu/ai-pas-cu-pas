@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kMXClJiOpzKPHWaQjEuD3RWADOMatB9NTAwbBAC8gDo=' 'sha256-ScjuHgrt05AyaC0f51kncaTgRHvWIb9OycBswhON+9Y=' 'sha256-Xo9MO7mc+gGs8usbScQr2CTVWQx35DaKj+c2Dj2yXe0=' 'sha256-1RHMcPDgLoH1qhGx+uNKN7DBNoofJZBOmVS8KOO4ti0='; style-src 'unsafe-inline'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io"/>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('afisare-tema')||localStorage.getItem('lexicon-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var s=localStorage.getItem('afisare-text');if(s==='mare'||s==='foarte-mare')d.dataset.text=s;}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI Act, pe scurt · AI pas cu pas</title>
+<meta name="description" content="AI Act e legea UE pentru sistemele AI; se aplică direct și în România, alături de GDPR. Curs „AI pas cu pas”, modulul 4, lecția 4."/>
+<style>
+:root{
+  --bg:#f4f1ea;--paper:#fffdf8;--text:#22252b;--heading:#14171c;--muted:#656a73;--line:#e2ddd2;
+  --accent:#1f4e9b;--accent-soft:#e8eef8;--ok:#1e6b48;--ok-soft:#e3f2ea;--no:#a8401c;--no-soft:#f8e7df;
+  --warn-soft:#fbf1d9;--focus:#2459a6;--shadow:0 12px 32px rgba(40,35,20,.09);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15171b;--paper:#1d2026;--text:#dde1e7;--heading:#f3f4f6;--muted:#9aa2ad;--line:#30343d;
+  --accent:#86aaf0;--accent-soft:#232c3c;--ok:#74d1a0;--ok-soft:#1b2c24;--no:#f0a183;--no-soft:#33221c;
+  --warn-soft:#2e2a1d;--focus:#5b84c9;--shadow:0 12px 32px rgba(0,0,0,.35);
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#15171b;--paper:#1d2026;--text:#dde1e7;--heading:#f3f4f6;--muted:#9aa2ad;--line:#30343d;
+  --accent:#86aaf0;--accent-soft:#232c3c;--ok:#74d1a0;--ok-soft:#1b2c24;--no:#f0a183;--no-soft:#33221c;
+  --warn-soft:#2e2a1d;--focus:#5b84c9;--shadow:0 12px 32px rgba(0,0,0,.35);
+  color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 18px 80px}
+.crumbs{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.crumbs b{color:var(--text);font-weight:650}
+.crumbs a{color:var(--accent);font-weight:600}
+.note{margin:10px 0 0;padding:7px 12px;border-radius:8px;background:var(--warn-soft);font-size:13px;color:var(--muted)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,42px);line-height:1.12;margin:14px 0 4px;color:var(--heading)}
+.meta{font-size:14px;color:var(--muted)}
+.bar{display:flex;gap:5px;margin:5px 0 9px}
+.bar button{flex:1;min-width:0;height:32px;margin:0;padding:0;border:0;background:none;cursor:pointer;position:relative}.bar button::before{content:"";position:absolute;left:0;right:0;top:13px;height:6px;border-radius:3px;background:var(--line);transition:background .3s}.bar button:disabled{cursor:default}.bar button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.bar button.done::before{background:var(--accent)}.bar button.seen::before{background:var(--accent);opacity:.65}
+.step{display:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;box-shadow:var(--shadow);animation:in .35s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}html{scroll-behavior:auto}}
+.kicker{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.2;margin:6px 0 10px;color:var(--heading)}
+p{margin:10px 0}
+.big{font-size:20px;font-family:Georgia,"Times New Roman",serif;color:var(--heading)}
+.quote{margin:14px 0;padding:14px 16px;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--accent-soft)}
+.cite{font-family:Georgia,serif;font-style:italic}
+.choices{display:grid;gap:9px;margin:14px 0 4px}
+.choice{display:block;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--text);font:inherit;font-size:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.choice:hover:not([disabled]){border-color:var(--accent)}
+.choice:focus-visible,.btn:focus-visible,.pill:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.choice[disabled]{cursor:default}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.wrong{border-color:var(--no);background:var(--no-soft)}
+.fb{margin:10px 0 0;padding:11px 14px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--ok-soft)}.fb.no{background:var(--no-soft)}
+.fb[hidden]{display:none}
+.reveal{margin-top:14px;padding:14px 16px;border:1px dashed var(--accent);border-radius:12px}
+.reveal[hidden]{display:none}
+.grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:16px 0;font-size:14.5px}
+.grid div{padding:10px;border-radius:9px;background:var(--bg);text-align:center}
+.grid .h{background:none;font-weight:700;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;justify-content:center}
+.grid .c-ok{background:var(--ok-soft)}.grid .c-no{background:var(--no-soft)}.grid .c-both{background:var(--no-soft);border:2px solid var(--no)}
+.grid b{display:block;font-size:15px}
+/* pe ecrane înguste sau cu textul mărit din setările telefonului, cuvintele lungi se rup în loc să iasă din ecran */
+.grid>div,.grid>[role=row]>div{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:360px){.grid{gap:4px;font-size:12.5px}.grid b{font-size:13.5px}.grid div{padding:8px 6px}.grid .h{letter-spacing:.02em;font-size:11.5px}}
+.case{margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px}
+.case .q{margin:0 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--text);font:inherit;font-size:14.5px;cursor:pointer}
+.pill:hover:not([disabled]){border-color:var(--accent)}
+.pill.right{border-color:var(--ok);background:var(--ok-soft)}.pill.wrong{border-color:var(--no);background:var(--no-soft)}
+ol.habits{padding-left:0;list-style:none;counter-reset:h}
+ol.habits li{counter-increment:h;position:relative;padding:0 0 14px 46px}
+ol.habits li::before{content:counter(h);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.nav .btn{flex:none;white-space:nowrap}
+#gate{flex:1;text-align:center;line-height:1.3}
+/* telefon îngust sau text mărit: butoanele rămân pe ecran, mesajul „Răspunde…” trece pe rândul de jos */
+@media (max-width:380px){.nav{flex-wrap:wrap}.nav .btn{padding:10px 14px}#gate{order:3;flex-basis:100%}#gate:empty{display:none}}
+.btn{padding:11px 20px;border:0;border-radius:11px;background:var(--accent);color:var(--paper);font:inherit;font-weight:700;cursor:pointer}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--line);font-weight:600}
+a.btn{text-decoration:none}
+a.btn:not([hidden]){display:inline-block}
+.hint{font-size:13.5px;color:var(--muted)}
+.score{margin-top:12px}
+.score .sc-row{margin:0 0 6px;line-height:1.4}
+.score .sc-val{white-space:nowrap}
+.score .sc-link{display:block}
+.score .sc-more{padding:0;border:0;background:none;color:var(--accent);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;white-space:nowrap}
+.score .sc-more:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sc-list{margin:4px 0 14px}
+.sc-list[hidden]{display:none}
+.sc-item{margin:8px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
+.sc-item p{margin:0 0 6px}.sc-item p:last-child{margin:0}
+.sc-item .sc-me{padding:4px 10px;border-radius:8px;background:var(--no-soft)}
+.sc-item .sc-ok{padding:4px 10px;border-radius:8px;background:var(--ok-soft)}
+.sc-item .sc-why{color:var(--muted);font-size:14.5px}
+.score .sc-num{font-size:16px;color:var(--heading);white-space:nowrap}
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.terms a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent);text-decoration:none;font-size:14.5px;background:var(--paper)}
+.terms a:hover{border-color:var(--accent)}
+.terms small{color:var(--muted);margin-left:4px}
+.next{margin-top:16px;padding:14px;border-radius:12px;background:var(--bg);font-size:15px;color:var(--muted)}
+@media (max-width:520px){.grid.g3{grid-template-columns:1fr!important}.step{padding:18px 16px 14px}.grid{font-size:13px}h2{font-size:23px}}
+
+
+
+
+html[data-text="mare"]{zoom:1.12}
+html[data-text="foarte-mare"]{zoom:1.25}
+.af-wrap{position:relative;float:right;margin:0 0 6px 12px;z-index:40}
+.af-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);padding:6px 11px;font:inherit;font-size:13.5px;line-height:1.3;cursor:pointer}
+.af-btn:hover{border-color:var(--accent);color:var(--accent)}
+.af-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.af-btn .af-ico{display:inline-flex}
+.af-ti{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.af-menu .af-ti{width:18px;height:18px}
+.af-menu .af-i{flex:none;width:22px;display:flex;justify-content:center}
+.af-menu .af-sub{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.af-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:240px;margin:0;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow),0 4px 14px rgba(0,0,0,.18)}
+.af-menu[hidden]{display:none}
+.af-h{margin:6px 10px 2px;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.af-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.af-menu button:hover,.af-menu button:focus-visible{background:var(--accent-soft);outline:none}
+.af-menu button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.af-menu .af-ck{margin-left:auto;color:var(--accent);font-weight:700;visibility:hidden}
+.af-menu button[aria-checked="true"]{font-weight:600}
+.af-menu button[aria-checked="true"] .af-ck{visibility:visible}
+.af-sep{height:1px;margin:6px 4px;background:var(--line)}
+@media (max-width:780px){.af-btn{width:44px;height:40px;padding:0;justify-content:center}.af-btn .af-t{display:none}}
+@media print{.af-wrap{display:none}}
+
+/* subsol comun */
+.ss{max-width:760px;margin:0 auto;padding:22px 18px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.55}
+.ss.ss-in{max-width:none;margin-top:18px;padding:18px 0 0}
+.ss-scrie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ss-q{margin:0;color:var(--text);font-weight:600}
+.ss-btn,.ss form button{font:inherit;font-weight:600;padding:8px 16px;border:1px solid var(--accent);border-radius:9px;background:var(--paper);color:var(--accent);cursor:pointer}
+.ss-btn:hover,.ss form button:hover{background:var(--accent);color:var(--paper)}
+.ss-btn:focus-visible,.ss form :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ss-btn[hidden],.ss form[hidden]{display:none}
+.ss form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:16px 0 4px}
+.ss .ss-lat{grid-column:1/-1}
+.ss label{color:var(--text);font-weight:600}
+.ss textarea,.ss input{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px 11px;font:inherit;font-size:16px;font-weight:400;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.ss textarea{resize:vertical}
+.ss .ss-cap{position:absolute;left:-9999px}
+.ss-tr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.ss-tr p{flex:1 1 260px;margin:0;font-size:13.5px}
+.ss button:disabled{opacity:.6;cursor:default}
+.ss-stare{margin:0;outline:none;color:var(--text);font-weight:600}
+.ss-stare:not(:empty){padding-top:12px}
+.ss-nav{margin:18px 0 0}
+.ss-nav a{color:var(--accent);text-underline-offset:3px}
+@media (max-width:620px){.ss form{grid-template-columns:minmax(0,1fr)}}
+@media print{.ss-scrie,.ss form,.ss-stare{display:none}}
+/* /subsol */
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="af-wrap" data-afv="5"><button type="button" class="af-btn" id="afBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="afMenu"><span class="af-ico" aria-hidden="true"><svg class="af-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><span class="af-t">Afișare</span></button><div class="af-menu" id="afMenu" role="menu" aria-label="Afișare" hidden><p class="af-h" id="afHText">Mărimea textului</p><div role="group" aria-labelledby="afHText"><button type="button" role="menuitemradio" aria-checked="false" data-af="text" data-v="normal"><span class="af-i" aria-hidden="true"></span><span>Normală</span><span class="af-ck" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-af="text" data-v="mare"><span class="af-i" aria-hidden="true"></span><span>Mare</span><span class="af-ck" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-af="text" data-v="foarte-mare"><span class="af-i" aria-hidden="true"></span><span>Foarte mare</span><span class="af-ck" aria-hidden="true">✓</span></button></div><div class="af-sep" role="separator"></div><p class="af-h" id="afHTema">Tema</p><div role="group" aria-labelledby="afHTema"><button type="button" role="menuitemradio" aria-checked="false" data-af="tema" data-v="auto"><span class="af-i" aria-hidden="true"><svg class="af-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><span>Automată<span class="af-sub">după setarea telefonului sau a calculatorului</span></span><span class="af-ck" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-af="tema" data-v="light"><span class="af-i" aria-hidden="true"><svg class="af-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></span><span>Luminoasă<span class="af-sub">fundal luminos</span></span><span class="af-ck" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-af="tema" data-v="dark"><span class="af-i" aria-hidden="true"><svg class="af-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></span><span>Întunecată<span class="af-sub">fundal întunecat</span></span><span class="af-ck" aria-hidden="true">✓</span></button></div></div></div>
+<div class="crumbs"><a href="../index.html">Cuprinsul cursului</a> › <a href="../index.html#nivelul-1">Nivelul 1 · Primii pași</a> › <a href="../index.html#modul-4">Modulul 4 · Cum îl folosești în siguranță</a> › Lecția 4 din 5</div>
+<p class="note">Exemplele sunt inventate pentru lecție. Lecția explică ideile de bază; nu este sfat juridic. Termenele sunt cele valabile la 7 noiembrie 2026.</p>
+<h1>AI Act, pe scurt</h1>
+<div class="meta">≈ 10 minute · fără cunoștințe tehnice</div>
+<div class="bar" id="bar" role="group" aria-label="Pașii lecției"></div>
+
+<!-- 1 -->
+<section class="step" data-gate="hook">
+<div class="kicker">Situația</div>
+<h2>CV-ul pe care nu l-a citit nimeni</h2>
+<p>Trimiți CV-ul pentru un post. Firma folosește un program AI care decide ce candidați trec în etapa următoare. Primești un răspuns automat: nu ai fost selectat.</p>
+<p><b>Există reguli europene pentru un astfel de program?</b></p>
+<div class="choices" data-q="hook">
+<button class="choice" type="button" data-ok="0" data-fb="Ba da. Uniunea Europeană are o lege specială pentru sistemele AI.">Nu: AI-ul nu e reglementat.</button>
+<button class="choice" type="button" data-ok="1" data-fb="Exact. AI Act tratează sistemele folosite la angajare ca sisteme cu risc ridicat, cu obligații stricte.">Da: e un sistem cu risc ridicat, cu obligații.</button>
+<button class="choice" type="button" data-ok="0" data-fb="Nu. Folosirea AI la angajare nu e interzisă, dar e supusă unor obligații stricte.">Da: orice AI e interzis la angajare, fără nicio excepție.</button>
+</div>
+<div class="fb" hidden></div>
+<div class="reveal" hidden><p class="big" style="margin:0">Regula există, iar obligațiile stricte pentru astfel de sisteme se aplică din 2 decembrie 2027.</p><p style="margin-bottom:0">Atunci, printre altele, firma care folosește un astfel de program trebuie să asigure supraveghere umană. În lecția aceasta vezi cum e construită legea și ce înseamnă pentru tine.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="step">
+<div class="kicker">Ce este</div>
+<h2>O lege europeană pentru sistemele AI</h2>
+<p><b>AI Act</b> este Regulamentul (UE) 2024/1689, legea Uniunii Europene care stabilește reguli comune pentru sistemele AI.</p>
+<ul>
+<li>Se aplică <b>direct</b> în toate statele membre, inclusiv în România. Nu e nevoie de o lege românească separată ca să intre în vigoare.</li>
+<li>Stabilește obligații pentru cei care <b>dezvoltă</b>, <b>furnizează</b> sau <b>folosesc profesional</b> sisteme AI, după rolul fiecăruia.</li>
+<li>Se referă mai ales la <b>sisteme AI</b>: modelul plus tot ce e în jurul lui, cum ai văzut în Modulul 1. Are și reguli separate pentru modelele de uz general.</li>
+</ul>
+<p class="hint">AI Act nu înlocuiește GDPR. Când un sistem AI prelucrează date personale, se aplică amândouă.</p>
+</section>
+
+<!-- 3 -->
+<section class="step">
+<div class="kicker">Cum e construită</div>
+<h2>Regulile depind de risc</h2>
+<p>Ideea de bază: cu cât folosirea unui sistem poate face mai mult rău, cu atât regulile sunt mai stricte.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr" role="table" aria-label="Nivelurile de risc">
+<div role="row" style="display:contents">
+<div class="c-no" role="cell"><b>Interzise</b>de exemplu, un „scor social” după comportament, folosit ca să-i dezavantajeze pe oameni în situații fără legătură cu datele adunate</div>
+<div class="c-no" role="cell"><b>Risc ridicat</b>angajare, educație, acordarea de credite: documentație, supraveghere umană și alte obligații</div>
+</div>
+<div role="row" style="display:contents">
+<div role="cell"><b>Transparență</b>să știi că vorbești cu un chatbot; anumite conținuturi generate să fie marcate, cu excepții</div>
+<div class="c-ok" role="cell"><b>Restul</b>de exemplu, un filtru anti-spam: fără obligațiile de mai sus</div>
+</div>
+</div>
+<p>Același tip de tehnologie poate cădea în categorii diferite, după <b>cum e folosit</b>: un sistem care recomandă produse într-un magazin online nu e tratat la fel ca unul care decide cine primește un credit.</p>
+</section>
+
+<!-- 4 -->
+<section class="step">
+<div class="kicker">Când</div>
+<h2>Regulile se aplică treptat</h2>
+<ul>
+<li><b>1 august 2024:</b> legea intră în vigoare.</li>
+<li><b>2 februarie 2025:</b> se aplică primele interdicții.</li>
+<li><b>2 august 2025:</b> se aplică regulile pentru modelele de uz general.</li>
+<li><b>2 august 2026:</b> se aplică obligațiile de transparență: să fii informat că vorbești cu un sistem AI și să fie marcate anumite conținuturi generate. Sistemele generative introduse pe piață înainte de 2 august 2026 au termen pentru marcare până la 2 decembrie 2026.</li>
+<li><b>2 decembrie 2026:</b> se aplică interdicțiile adăugate în 2026, privind generarea de imagini intime fără consimțământ și de materiale de abuz asupra copiilor.</li>
+<li><b>2 decembrie 2027:</b> obligațiile pentru sistemele cu risc ridicat, de exemplu cele folosite la angajare.</li>
+<li><b>2 august 2028:</b> obligațiile pentru sistemele cu risc ridicat incluse în produse reglementate.</li>
+</ul>
+<p class="hint">Termenele pentru sistemele cu risc ridicat au fost amânate în 2026, prin Regulamentul (UE) 2026/1744. Se pot schimba din nou, așa că verifică-le în sursa oficială înainte să te bazezi pe ele.</p>
+</section>
+
+<!-- 5 -->
+<section class="step" data-gate="cases">
+<div class="kicker">Exercițiu</div>
+<h2>În ce categorie intră?</h2>
+<p>Pentru fiecare sistem, alege categoria potrivită.</p>
+<div id="cases"></div>
+</section>
+
+<!-- 6 -->
+<section class="step">
+<div class="kicker">În practică</div>
+<h2>Ce înseamnă pentru tine</h2>
+<ol class="habits">
+<li><b>Ai dreptul să știi</b> când vorbești cu un sistem AI, dacă nu e evident din context.</li>
+<li><b>Anumite conținuturi generate trebuie marcate,</b> cu excepții: furnizorii adaugă marcaje tehnice, iar în unele situații cine publică trebuie să spună că un conținut e generat. Un marcaj e un indiciu, nu un verdict (Modulul 3, lecția 4).</li>
+<li><b>Dacă firma ta folosește AI</b> la angajare, evaluare sau credite, are obligații stricte. Întreabă cine răspunde de ele.</li>
+<li><b>Ce generezi nu poți folosi oricum.</b> Drepturile de autor țin de altă lege decât AI Act, iar regulile diferă de la o țară la alta: un conținut generat fără o contribuție creativă a ta s-ar putea să nu fie protejat, iar unul care seamănă prea mult cu o operă existentă poate încălca drepturile altcuiva. Citești condițiile serviciului și regulile locului unde publici (școală, firmă, platformă) și spui că ai folosit AI acolo unde se cere. Pentru o lucrare publicată sau un produs comercial, întrebi un jurist.</li>
+<li><b>Verifică termenele în sursa oficială:</b> <a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:32024R1689" target="_blank" rel="noopener">textul AI Act pe EUR-Lex</a>, în română.</li>
+</ol>
+</section>
+
+<!-- 7 -->
+<section class="step" data-gate="quiz">
+<div class="kicker">Verificare</div>
+<h2>Trei întrebări</h2>
+<div id="quiz"></div>
+</section>
+
+<!-- 8 -->
+<section class="step" id="end">
+<div class="kicker">Lecție terminată</div>
+<div class="score" id="score"></div>
+<p class="hint" id="score-note"></p>
+<h2>Pe scurt</h2>
+<ul>
+<li>AI Act e legea UE pentru sistemele AI; se aplică direct și în România, alături de GDPR.</li>
+<li>Regulile depind de risc: unele practici sunt interzise, unele sisteme au obligații stricte, altele doar de transparență.</li>
+<li>Regulile se aplică treptat, iar termenele s-au schimbat deja o dată: le verifici în sursa oficială.</li>
+</ul>
+<h2>Termenii lecției, în lexicon</h2>
+<div class="terms">
+<a href="https://ovidiuboticiu.github.io/lexicon-ai/termeni/ai-act.html" target="_blank" rel="noopener">AI Act<small>Regulamentul UE privind inteligența artificială</small></a>
+<a href="https://ovidiuboticiu.github.io/lexicon-ai/termeni/ai-system.html" target="_blank" rel="noopener">AI system<small>Sistem AI</small></a>
+<a href="https://ovidiuboticiu.github.io/lexicon-ai/termeni/copyright-and-ai.html" target="_blank" rel="noopener">Copyright and AI<small>Drepturi de autor și AI</small></a>
+</div>
+<div class="next"><b>Lecția următoare:</b> <a href="lectia-5.html">„Recapitulare: asistentul la birou”</a></div>
+</section>
+
+<div class="nav"><button class="btn ghost" id="prev" type="button">← Înapoi</button><a class="btn ghost" id="toc" href="../index.html" hidden>Cuprins</a><span class="hint" id="gate"></span><button class="btn" id="next" type="button">Continuă →</button><a class="btn" id="nextLesson" hidden>Lecția următoare →</a></div>
+</main>
+<footer class="ss" data-ssv="4"><div class="ss-scrie"><p class="ss-q">Ai găsit o greșeală sau ai o întrebare?</p><button type="button" class="ss-btn" id="ssBtn" aria-expanded="false" aria-controls="ssForm" hidden>Scrie-mi</button></div><form id="ssForm" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value=""><input type="hidden" name="_subject" value="Lexiconul agenților AI"><label class="ss-cap" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label><label class="ss-lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>E-mail (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label><div class="ss-lat ss-tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la autor prin Formspree. Datele se folosesc doar pentru răspuns. Te rog să nu incluzi linkuri: formularul le blochează pe cele pe care le recunoaște. Pentru o sursă, scrie titlul ei.</p></div></form><p class="ss-stare" role="status" tabindex="-1"></p><p class="ss-nav"><a href="https://ovidiuboticiu.github.io/lexicon-ai/">Lexiconul agenților AI</a> · <a href="https://ovidiuboticiu.github.io/ai-pas-cu-pas/">AI pas cu pas</a> · <a href="https://ovidiuboticiu.github.io/laboratorul-ai/">Laboratorul AI</a> · <a href="https://ovidiuboticiu.github.io/lexicon-ai/start.html">De unde începi?</a> · <a href="https://ovidiuboticiu.github.io/lexicon-ai/cum-a-fost-facut.html">Cum a fost făcut</a> · <a href="https://ovidiuboticiu.github.io/lexicon-ai/licenta.html">Licență</a> · <a href="https://ovidiuboticiu.github.io/lexicon-ai/confidentialitate.html">Confidențialitate</a> · <a href="https://ovidiuboticiu.github.io/">Ovidiu Boticiu – experimente AI</a> · © Ovidiu Boticiu</p></footer>
+<script>
+(function(){
+  const steps=[...document.querySelectorAll('.step')],bar=document.getElementById('bar');
+  steps.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>go(k-i);bar.appendChild(b);});  // pașii parcurși se pot redeschide din bară
+  let i=0;const done={};let quizRight=0,caseRight=0;const caseWrong=[],quizWrong=[];
+  const KEY='curs-m4-l4';
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.step)i=Math.min(s.step,steps.length-1);}catch(e){}
+  let fin=false;try{fin=!!JSON.parse(localStorage.getItem(KEY)||'{}').done;}catch(e){}
+  let far=0;try{far=Math.min(+JSON.parse(localStorage.getItem(KEY)||'{}').far||0,steps.length-1);}catch(e){}
+  function save(){if(i===steps.length-1)fin=true;try{localStorage.setItem(KEY,JSON.stringify({step:i,far,done:fin,t:Date.now()}));}catch(e){}}  // done: lecția a fost terminată măcar o dată (pentru cuprins)
+  function gateOpen(){const g=steps[i].dataset.gate;return !g||done[g];}
+  function render(){
+    steps.forEach((s,k)=>s.classList.toggle('on',k===i));
+    far=Math.max(far,i);const n=steps.length;
+    [...bar.children].forEach((b,k)=>{b.className=k<=i?'done':k<=far?'seen':'';b.disabled=k===i||k>far;
+      b.setAttribute('aria-label',k===i?`Pasul ${k+1} din ${n}, pasul curent`:k>far?`Pasul ${k+1} din ${n}, neparcurs`:`Mergi la pasul ${k+1} din ${n}`);
+      if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+    const last=i===steps.length-1,pv=document.getElementById('prev'),toc=document.getElementById('toc'),nl=document.getElementById('nextLesson');
+    pv.style.visibility=i?'visible':'hidden';pv.hidden=last;toc.hidden=!last;
+    // pe ultimul pas: „Cuprins” și, dacă există, lecția sau modulul următor (din legătura de la final)
+    const nxt=document.querySelector('#end .next a:not([href$="index.html"])');
+    nl.hidden=!(last&&nxt);if(nxt){nl.href=nxt.getAttribute('href');nl.textContent=nxt.getAttribute('href').startsWith('../')?'Modulul următor →':'Lecția următoare →';}
+    toc.classList.toggle('ghost',!!nxt);
+    const nx=document.getElementById('next');nx.hidden=i===steps.length-1;nx.disabled=!gateOpen();
+    document.getElementById('gate').textContent=gateOpen()?'':'Răspunde ca să continui';
+    save();
+  }
+  function go(d){i=Math.max(0,Math.min(steps.length-1,i+d));render();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  document.getElementById('next').onclick=()=>go(1);
+  document.getElementById('prev').onclick=()=>go(-1);
+
+  // 1. alegerea de început: orice răspuns duce mai departe, după explicație
+  const hook=document.querySelector('[data-q="hook"]');
+  hook.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    hook.querySelectorAll('.choice').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right');});
+    if(b.dataset.ok!=='1')b.classList.add('wrong');
+    const fb=hook.nextElementSibling;fb.hidden=false;fb.className='fb '+(b.dataset.ok==='1'?'ok':'no');fb.textContent=b.dataset.fb;
+    fb.nextElementSibling.hidden=false;done.hook=true;render();
+  });
+
+  // 5. cazurile
+  const OPTS=['Interzis','Risc ridicat','Obligație de transparență','Fără aceste obligații'];
+  const CASES=[
+    {q:'Filtrul anti-spam al căsuței tale de e-mail.',a:3,why:'Fără aceste obligații: un filtru anti-spam obișnuit nu e nici interzis, nici cu risc ridicat.'},
+    {q:'Un program care decide ce candidați trec în etapa următoare a unui proces de angajare.',a:1,why:'Risc ridicat: angajarea e unul dintre domeniile enumerate. Obligațiile se aplică din 2 decembrie 2027.'},
+    {q:'Un sistem urmărește comportamentul oamenilor pe rețelele sociale, le dă un „scor social” și îl folosește ca să le refuze servicii fără legătură cu acel comportament.',a:0,why:'Interzis: un scor social folosit pentru un tratament nefavorabil în situații fără legătură cu datele adunate e una dintre practicile interzise de AI Act.'},
+    {q:'Chatbotul de pe site-ul unui magazin online.',a:2,why:'Obligație de transparență: trebuie să știi că vorbești cu un sistem AI, dacă nu e evident din context.'}
+  ];
+  const host=document.getElementById('cases');let answered=0;
+  CASES.forEach((c,n)=>{
+    const box=document.createElement('div');box.className='case';
+    const q=document.createElement('p');q.className='q';q.textContent=(n+1)+'. '+c.q;box.appendChild(q);
+    const ps=document.createElement('div');ps.className='pills';
+    const fb=document.createElement('div');fb.className='fb';fb.hidden=true;
+    OPTS.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=o;
+      b.onclick=()=>{ps.querySelectorAll('.pill').forEach((x,j)=>{x.disabled=true;if(j===c.a)x.classList.add('right');});
+        if(k!==c.a){b.classList.add('wrong');caseWrong.push({q:c.q,me:o,ok:OPTS[c.a],why:c.why});}else caseRight++;fb.hidden=false;fb.className='fb '+(k===c.a?'ok':'no');fb.textContent=c.why;
+        if(++answered===CASES.length){done.cases=true;render();}};
+      ps.appendChild(b);});
+    box.append(ps,fb);host.appendChild(box);
+  });
+
+  // 7. verificarea
+  const QUIZ=[
+    {q:'Cum se aplică AI Act în România?',o:['Doar după ce România adoptă o lege proprie.','Doar pentru firmele din afara României.','Direct, ca în toate statele membre ale UE.'],a:2,why:'E un regulament european: se aplică direct în toate statele membre.'},
+    {q:'După ce criteriu stabilește AI Act cât de stricte sunt regulile?',o:['După tipul sistemului și la ce e folosit.','După mărimea firmei care face sistemul AI respectiv.','După țara în care a fost creat modelul.'],a:0,why:'Aceeași tehnologie poate avea obligații diferite, după cât rău poate face folosirea ei.'},
+    {q:'Vorbești pe site-ul unui magazin cu un chatbot. Ce prevede AI Act?',o:['Nimic: chatboturile de pe site-uri nu sunt reglementate.','Să fii informat că vorbești cu un AI, dacă nu e evident.','Să ți se ceară acordul la fiecare mesaj.'],a:1,why:'E una dintre obligațiile de transparență, aplicabile din 2 august 2026.'}
+  ];
+  const qh=document.getElementById('quiz');let qa=0;
+  QUIZ.forEach((c,n)=>{
+    const box=document.createElement('div');box.className='case';
+    const q=document.createElement('p');q.className='q';q.innerHTML='<b>'+(n+1)+'.</b> ';q.append(c.q);box.appendChild(q);
+    const ch=document.createElement('div');ch.className='choices';
+    const fb=document.createElement('div');fb.className='fb';fb.hidden=true;
+    c.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o;
+      b.onclick=()=>{ch.querySelectorAll('.choice').forEach((x,j)=>{x.disabled=true;if(j===c.a)x.classList.add('right');});
+        if(k!==c.a){b.classList.add('wrong');quizWrong.push({q:c.q,me:o,ok:c.o[c.a],why:c.why});}else quizRight++;fb.hidden=false;fb.className='fb '+(k===c.a?'ok':'no');fb.textContent=c.why;
+        if(++qa===QUIZ.length){done.quiz=true;
+          {const sc=document.getElementById('score');sc.textContent='';[['Exercițiul (cazurile):',caseRight,CASES.length,caseWrong],['Verificarea (întrebările):',quizRight,QUIZ.length,quizWrong]].forEach(([l,r,t,wr],x)=>{const d=document.createElement('p');d.className='sc-row';const b=document.createElement('b');b.textContent=l;const n=document.createElement('span');n.className='sc-num';n.textContent=r+' din '+t;const w=document.createElement('span');w.className='sc-val';w.append(n,' corecte');d.append(b,' ',w);sc.appendChild(d);if(!wr.length)return;const lab=wr.length===1?'vezi greșeala':'vezi cele '+wr.length+' greșeli';const tg=document.createElement('button');tg.type='button';tg.className='sc-more';tg.textContent=lab+' ▾';tg.setAttribute('aria-expanded','false');tg.setAttribute('aria-controls','sc-list-'+x);const ls=document.createElement('div');ls.className='sc-list';ls.id='sc-list-'+x;ls.hidden=true;wr.forEach(e=>{const it=document.createElement('div');it.className='sc-item';const q=document.createElement('p');q.className='q';q.textContent=e.q;const me=document.createElement('p');me.className='sc-me';me.textContent='Ai ales: '+e.me;const ok=document.createElement('p');ok.className='sc-ok';ok.textContent='Corect: '+e.ok;const why=document.createElement('p');why.className='sc-why';why.textContent=e.why;it.append(q,me,ok,why);ls.appendChild(it);});tg.onclick=()=>{ls.hidden=!ls.hidden;tg.setAttribute('aria-expanded',String(!ls.hidden));tg.textContent=(ls.hidden?lab+' ▾':'ascunde ▴');};const mw=document.createElement('span');mw.className='sc-link';mw.append(tg);d.append(mw);sc.appendChild(ls);});}
+          document.getElementById('score-note').textContent=quizRight+caseRight===QUIZ.length+CASES.length?'Ai înțeles ideile principale ale lecției.':'Merită recitite explicațiile pentru întrebările la care ai răspuns greșit: sunt exact ideile pe care se sprijină lecția următoare.';
+          render();}};
+      ch.appendChild(b);});
+    box.append(ch,fb);qh.appendChild(box);
+  });
+  // la reluare, pașii cu exerciții se refac de la capăt
+  if(steps[i].dataset.gate||i===steps.length-1)i=0;
+  {const ci=steps.findIndex(s=>s.dataset.gate==='cases');if(ci>=0&&i>ci)i=ci;}  // scorul exercițiului se numără doar dacă e făcut în această sesiune
+  render();
+})();
+</script>
+<script>(function(){
+  var btn=document.getElementById('afBtn'),menu=document.getElementById('afMenu');if(!btn||!menu)return;
+  var d=document.documentElement,items=[].slice.call(menu.querySelectorAll('[data-af]'));
+  function get(k,def){try{return localStorage.getItem(k)||def;}catch(e){return def;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  var cur={text:get('afisare-text','normal'),tema:get('afisare-tema',get('lexicon-theme','auto'))};
+  if(['auto','light','dark'].indexOf(cur.tema)<0)cur.tema='auto';if(['normal','mare','foarte-mare'].indexOf(cur.text)<0)cur.text='normal';
+  function apply(){
+    if(cur.tema==='light'||cur.tema==='dark')d.dataset.theme=cur.tema;else delete d.dataset.theme;
+    if(cur.text==='mare'||cur.text==='foarte-mare')d.dataset.text=cur.text;else delete d.dataset.text;
+    items.forEach(function(it){it.setAttribute('aria-checked',String(cur[it.dataset.af]===it.dataset.v));});
+    var t=menu.querySelector('[data-af="tema"][data-v="'+cur.tema+'"]')||menu.querySelector('[data-af="tema"]');
+    btn.querySelector('.af-ico').innerHTML=t.querySelector('.af-i').innerHTML;
+    var TX={normal:'normal',mare:'mare','foarte-mare':'foarte mare'},TM={auto:'automată',light:'luminoasă',dark:'întunecată'};
+    var lbl='Afișare: tema '+(TM[cur.tema]||'automată')+', text '+(TX[cur.text]||'normal');
+    btn.setAttribute('aria-label',lbl+'. Deschide meniul.');btn.title=lbl;
+  }
+  function open(){menu.hidden=false;btn.setAttribute('aria-expanded','true');
+    var on=menu.querySelector('[aria-checked="true"]')||items[0];on.focus();}
+  function close(back){menu.hidden=true;btn.setAttribute('aria-expanded','false');if(back)btn.focus();}
+  btn.addEventListener('click',function(){menu.hidden?open():close(false);});
+  items.forEach(function(it){it.addEventListener('click',function(){
+    cur[it.dataset.af]=it.dataset.v;
+    if(it.dataset.af==='tema'){set('afisare-tema',cur.tema);set('lexicon-theme',cur.tema);}else set('afisare-text',cur.text);
+    apply();it.focus();});});
+  menu.addEventListener('keydown',function(e){
+    var i=items.indexOf(document.activeElement);
+    if(e.key==='Escape'){e.preventDefault();close(true);}
+    else if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus();}
+    else if(e.key==='Home'){e.preventDefault();items[0].focus();}
+    else if(e.key==='End'){e.preventDefault();items[items.length-1].focus();}
+    else if(e.key==='Tab'){close(false);}
+  });
+  document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))close(false);});
+  apply();
+})();</script>
+<script>(function(){var f=document.getElementById('ssForm');if(!f)return;
+var b=document.getElementById('ssBtn'),st=document.querySelector('.ss-stare'),tr=f.querySelector('[type=submit]');
+function deschide(da,fo){f.hidden=!da;b.setAttribute('aria-expanded',da?'true':'false');b.textContent=da?'Închide':'Scrie-mi';if(da&&fo)f.mesaj.focus();}
+b.hidden=false;b.addEventListener('click',function(){st.textContent='';deschide(f.hidden,true);});
+var LINK=/\b[a-z][a-z0-9+.-]*:\/\/|\bwww\.|(^|[^\w@.\/-])([a-z0-9-]+\.)+([a-z]{2,}\/|(com|ro|net|org|info|biz|eu|ru|cn|xyz|top|shop|site|online|link|click|app)(?![\w-]))/i;
+function spune(t){st.textContent=t;st.focus({preventScroll:true});st.scrollIntoView({block:'nearest'});}
+f.addEventListener('submit',function(e){e.preventDefault();st.textContent='';
+  if(!f.mesaj.value.trim()){f.mesaj.value='';f.reportValidity();return;}
+  if(LINK.test(f.mesaj.value)||LINK.test(f.nume.value)){spune('Mesajul nu a plecat, pentru că pare să conțină un link. Din motive de siguranță, linkurile nu sunt primite: scrie, te rog, titlul paginii sau al articolului.');return;}
+  // Adresa paginii pleacă doar de pe site; din fișierele descărcate (file:, cadrele lecțiilor) pleacă doar titlul.
+  var t=document.title,web=/^https?:$/.test(location.protocol);f.pagina.value=web?t+' ('+location.href.split(/[?#]/)[0]+')':t+' (fișier descărcat)';f._subject.value='Lexicon, curs, Laborator: '+t;
+  var date=new FormData(f),er=(date.get('email')||'').trim(),cimp=f.querySelectorAll('textarea,input:not([type=hidden])');
+  cimp.forEach(function(x){x.readOnly=true;});tr.disabled=true;tr.textContent='Se trimite…';
+  var c=new AbortController(),tm=setTimeout(function(){c.abort();},20000);
+  fetch(f.action,{method:'POST',body:date,headers:{Accept:'application/json'},signal:c.signal}).then(function(r){
+    if(r.ok){f.reset();deschide(false);spune(er?'Mulțumesc, mesajul a ajuns. Primești răspuns pe e-mail.':'Mulțumesc, mesajul a ajuns.');}
+    else if(r.status===422)spune('Mesajul nu a plecat. Verifică adresa de e-mail și încearcă din nou.');
+    else spune('Mesajul nu a plecat. Textul tău a rămas aici; încearcă din nou puțin mai târziu.');
+  }).catch(function(x){spune(x&&x.name==='AbortError'?'Serviciul de mesaje nu răspunde. Textul tău a rămas aici; încearcă din nou puțin mai târziu.':'Mesajul nu a plecat. Verifică legătura la internet și încearcă din nou. Textul tău a rămas aici.');
+  }).then(function(){clearTimeout(tm);cimp.forEach(function(x){x.readOnly=false;});tr.disabled=false;tr.textContent='Trimite mesajul';});
+});})();</script>
+</body>
+</html>

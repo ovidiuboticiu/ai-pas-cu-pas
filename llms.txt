@@ -1,0 +1,13 @@
+# AI pas cu pas
+
+> Curs gratuit în limba română despre inteligența artificială: 3 niveluri, 12 module, 60 de lecții, fiecare cu exercițiu și verificare. Autor: Ovidiu Boticiu. Texte sub CC BY-SA 4.0.
+
+## Pagini
+
+- [Cuprinsul cursului](https://ovidiuboticiu.github.io/ai-pas-cu-pas/): nivelurile, modulele și lecțiile, cu adresa fiecărei lecții
+- [Lexiconul agenților AI](https://ovidiuboticiu.github.io/lexicon-ai/): termenii folosiți în lecții
+- [Laboratorul AI](https://ovidiuboticiu.github.io/laboratorul-ai/): continuarea cursului, experimente făcute de cititor
+
+## Optional
+
+- [Sitemap](https://ovidiuboticiu.github.io/ai-pas-cu-pas/sitemap.xml)

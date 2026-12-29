@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kMXClJiOpzKPHWaQjEuD3RWADOMatB9NTAwbBAC8gDo=' 'sha256-dtFE1w8gVp1gAWj8RyX247JhF/7yat7GbaTkV2Ay28c=' 'sha256-Xo9MO7mc+gGs8usbScQr2CTVWQx35DaKj+c2Dj2yXe0=' 'sha256-1RHMcPDgLoH1qhGx+uNKN7DBNoofJZBOmVS8KOO4ti0='; style-src 'unsafe-inline'; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io https://ovidiuboticiu.github.io"/>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('afisare-tema')||localStorage.getItem('lexicon-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var s=localStorage.getItem('afisare-text');if(s==='mare'||s==='foarte-mare')d.dataset.text=s;}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI pas cu pas</title>
+<meta name="description" content="AI pas cu pas: un curs în română, pe trei niveluri, cu lecții de câte ~10 minute, exerciții și verificare, de la ce este AI până la construirea și evaluarea agenților."/>
+<style>
+:root{
+  --bg:#f4f1ea;--paper:#fffdf8;--text:#22252b;--heading:#14171c;--muted:#656a73;--line:#e2ddd2;
+  --accent:#1f4e9b;--accent-soft:#e8eef8;--ok:#1e6b48;--ok-soft:#e3f2ea;
+  --warn-soft:#fbf1d9;--focus:#2459a6;--shadow:0 12px 32px rgba(40,35,20,.09);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15171b;--paper:#1d2026;--text:#dde1e7;--heading:#f3f4f6;--muted:#9aa2ad;--line:#30343d;
+  --accent:#86aaf0;--accent-soft:#232c3c;--ok:#74d1a0;--ok-soft:#1b2c24;
+  --warn-soft:#2e2a1d;--focus:#5b84c9;--shadow:0 12px 32px rgba(0,0,0,.35);
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#15171b;--paper:#1d2026;--text:#dde1e7;--heading:#f3f4f6;--muted:#9aa2ad;--line:#30343d;
+  --accent:#86aaf0;--accent-soft:#232c3c;--ok:#74d1a0;--ok-soft:#1b2c24;
+  --warn-soft:#2e2a1d;--focus:#5b84c9;--shadow:0 12px 32px rgba(0,0,0,.35);
+  color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 80px}
+.note{margin:0;padding:7px 12px;border-radius:8px;background:var(--warn-soft);font-size:13px;color:var(--muted)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,6vw,44px);line-height:1.1;margin:16px 0 6px;color:var(--heading)}
+.lead{font-size:18px;margin:6px 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0 0 8px;list-style:none;font-size:14.5px;color:var(--muted)}
+.facts li::before{content:"·";margin-right:6px;color:var(--accent);font-weight:700}
+.progress{margin:18px 0 6px;font-size:15px;color:var(--muted)}
+.progress b{color:var(--heading)}
+[id]{scroll-margin-top:12px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:28px;line-height:1.2;margin:34px 0 4px;color:var(--heading)}
+.level-sub{margin:0 0 12px;color:var(--muted);font-size:15px}
+.level-intro{list-style:none;margin:0 0 14px;padding:0;font-size:15px}
+.level-intro li{margin:3px 0}
+.level-intro b{color:var(--heading)}
+.mod .mp{font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.mod .mp.full{color:var(--accent)}
+.mod{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px 14px;margin:12px 0;box-shadow:var(--shadow)}
+.mod.later{box-shadow:none;background:none}
+.mod h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:1.25;color:var(--heading)}
+.mod .num{display:block;font:700 12px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.mod .goal{margin:6px 0 4px;font-size:15.5px}
+.mod .soon{margin:6px 0 0;font-size:14px;color:var(--muted)}
+ol.lessons{margin:10px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+ol.lessons li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+ol.lessons li:last-child{border-bottom:0}
+ol.lessons .n{flex:none;width:22px;font-weight:700;color:var(--muted);font-size:14px}
+ol.lessons a{color:var(--accent);font-weight:600;text-decoration:none}
+ol.lessons a:hover{text-decoration:underline}
+ol.lessons a:focus-visible,.cont:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+ol.lessons .todo{color:var(--muted)}
+.st{margin-left:auto;flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
+.st.done{color:var(--ok);font-weight:650}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:650;color:var(--accent)}
+.cont{display:inline-block;margin:8px 0 0;padding:10px 18px;border-radius:11px;background:var(--accent);color:var(--paper);font-weight:700;text-decoration:none}
+.cont[hidden]{display:none}
+.cont small{display:block;font-weight:400;font-size:14px;opacity:.92;margin-top:2px}
+footer{margin-top:40px;font-size:14px;color:var(--muted)}
+footer a,.lead a{color:var(--accent)}
+
+
+/* cautare comuna */
+.lx-cauta{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;margin:18px 0 6px}
+.lx-cauta label{flex:1 1 260px;font-weight:600;color:var(--text);font-size:15px}
+.lx-cauta input{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px 11px;font:inherit;font-size:16px;font-weight:400;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.lx-cauta button{font:inherit;font-weight:600;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent);cursor:pointer}
+.lx-cauta button:hover{background:var(--accent);color:var(--paper)}
+.lx-cauta :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media print{.lx-cauta{display:none}}
+/* /cautare */
+
+
+
+html[data-text="mare"]{zoom:1.12}
+html[data-text="foarte-mare"]{zoom:1.25}
+.af-wrap{position:relative;float:right;margin:0 0 6px 12px;z-index:40}
+.af-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);padding:6px 11px;font:inherit;font-size:13.5px;line-height:1.3;cursor:pointer}
+.af-btn:hover{border-color:var(--accent);color:var(--accent)}
+.af-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.af-btn .af-ico{display:inline-flex}
+.af-ti{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.af-menu .af-ti{width:18px;height:18px}
+.af-menu .af-i{flex:none;width:22px;display:flex;justify-content:center}
+.af-menu .af-sub{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.af-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:240px;margin:0;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow),0 4px 14px rgba(0,0,0,.18)}
+.af-menu[hidden]{display:none}
+.af-h{margin:6px 10px 2px;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.af-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.af-menu button:hover,.af-menu button:focus-visible{background:var(--accent-soft);outline:none}
+.af-menu button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.af-menu .af-ck{margin-left:auto;color:var(--accent);font-weight:700;visibility:hidden}
+.af-menu button[aria-checked="true"]{font-weight:600}
+.af-menu button[aria-checked="true"] .af-ck{visibility:visible}
+.af-sep{height:1px;margin:6px 4px;background:var(--line)}
+@media (max-width:780px){.af-btn{width:44px;height:40px;padding:0;justify-content:center}.af-btn .af-t{display:none}}
+@media print{.af-wrap{display:none}}
+
+/* subsol comun */
+.ss{max-width:760px;margin:0 auto;padding:22px 18px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.55}
+.ss.ss-in{max-width:none;margin-top:18px;padding:18px 0 0}
+.ss-scrie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ss-q{margin:0;color:var(--text);font-weight:600}
+.ss-btn,.ss form button{font:inherit;font-weight:600;padding:8px 16px;border:1px solid var(--accent);border-radius:9px;background:var(--paper);color:var(--accent);cursor:pointer}
+.ss-btn:hover,.ss form button:hover{background:var(--accent);color:var(--paper)}
+.ss-btn:focus-visible,.ss form :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ss-btn[hidden],.ss form[hidden]{display:none}
+.ss form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:16px 0 4px}
+.ss .ss-lat{grid-column:1/-1}
+.ss label{color:var(--text);font-weight:600}
+.ss textarea,.ss input{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px 11px;font:inherit;font-size:16px;font-weight:400;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.ss textarea{resize:vertical}
+.ss .ss-cap{position:absolute;left:-9999px}
+.ss-tr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.ss-tr p{flex:1 1 260px;margin:0;font-size:13.5px}
+.ss button:disabled{opacity:.6;cursor:default}
+.ss-stare{margin:0;outline:none;color:var(--text);font-weight:600}
+.ss-stare:not(:empty){padding-top:12px}
+.ss-nav{margin:18px 0 0}
+.ss-nav a{color:var(--accent);text-underline-offset:3px}
+@media (max-width:620px){.ss form{grid-template-columns:minmax(0,1fr)}}
+@media print{.ss-scrie,.ss form,.ss-stare{display:none}}
+/* /subsol */
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="af-wrap" data-afv="5"><button type="button" class="af-btn" id="afBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="afMenu"><span class="af-ico" aria-hidden="true"><svg class="af-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><span class="af-t">Afișare</span></button><div class="af-menu" id="afMenu" role="menu" aria-label="Afișare" hidden><p class="af-h" id="afHText">Mărimea textului</p><div role="group" aria-labelledby="afHText"><button type="button" role="menuitemradio" aria-checked="false" data-af="text" data-v="normal"><span class="af-i" aria-hidden="true"></span><span>Normală</span><span class="af-ck" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-af="text" data-v="mare"><span class="af-i" aria-hidden="true"></span><span>Mare</span><span class="af-ck" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-af="text" data-v="foarte-mare"><span class="af-i" aria-hidden="true"></span><span>Foarte mare</span><span class="af-ck" aria-hidden="true">✓</span></button></div><div class="af-sep" role="separator"></div><p class="af-h" id="afHTema">Tema</p><div role="group" aria-labelledby="afHTema"><button type="button" role="menuitemradio" aria-checked="false" data-af="tema" data-v="auto"><span class="af-i" aria-hidden="true"><svg class="af-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><span>Automată<span class="af-sub">după setarea telefonului sau a calculatorului</span></span><span class="af-ck" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-af="tema" data-v="light"><span class="af-i" aria-hidden="true"><svg class="af-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></span><span>Luminoasă<span class="af-sub">fundal luminos</span></span><span class="af-ck" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-af="tema" data-v="dark"><span class="af-i" aria-hidden="true"><svg class="af-ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></span><span>Întunecată<span class="af-sub">fundal întunecat</span></span><span class="af-ck" aria-hidden="true">✓</span></button></div></div></div>
+<p class="note">Exemplele din lecții sunt inventate.</p>
+<h1>AI pas cu pas</h1>
+<p class="lead">Un curs pe niveluri, construit pe <a href="https://ovidiuboticiu.github.io/lexicon-ai/" target="_blank" rel="noopener">Lexiconul agenților AI</a>: de la ce este AI până la construirea și evaluarea agenților.</p>
+<ul class="facts">
+<li>lecții de câte ~10 minute</li>
+<li>fiecare cu exercițiu și verificare</li>
+<li>fără cont</li>
+<li>progresul rămâne doar pe dispozitivul tău</li>
+</ul>
+<form class="lx-cauta" data-lxv="1" role="search" action="https://ovidiuboticiu.github.io/lexicon-ai/" method="get" target="_top"><label>Caută un termen în lexicon<input type="search" name="q" maxlength="80" placeholder="de exemplu: halucinație, RAG, token" autocomplete="off" required></label><button type="submit">Caută</button></form>
+<p class="progress" id="progress" hidden></p>
+<a class="cont" id="cont" href="#" hidden>Continuă</a>
+
+<h2 id="nivelul-1">Nivelul 1 · Primii pași</h2>
+<p class="level-sub">Fără cunoștințe tehnice.</p>
+<ul class="level-intro">
+<li><b>Pentru cine:</b> oricine folosește sau ar vrea să folosească un chatbot.</li>
+<li><b>Ce câștigi:</b> înțelegi de unde vin răspunsurile unui chatbot, când greșește și cum îl folosești fără să-ți expui datele.</li>
+<li><b>Cât durează:</b> 4 module, 20 de lecții, în jur de trei ore și jumătate.</li>
+</ul>
+
+<section class="mod" id="modul-1">
+<h3><span class="num">Modulul 1</span>Ce este AI și cum învață</h3>
+<p class="goal">După acest modul știi să explici diferența dintre un program obișnuit și un model care învață din date.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-1/lectia-1.html" data-key="curs-m1-l1">Ce numim, de fapt, „AI”?</a></li>
+<li><span class="n">2</span><a href="modul-1/lectia-2.html" data-key="curs-m1-l2">Reguli scrise sau reguli învățate</a></li>
+<li><span class="n">3</span><a href="modul-1/lectia-3.html" data-key="curs-m1-l3">Cum învață un model</a></li>
+<li><span class="n">4</span><a href="modul-1/lectia-4.html" data-key="curs-m1-l4">Ce se întâmplă când îl folosești</a></li>
+<li><span class="n">5</span><a href="modul-1/lectia-5.html" data-key="curs-m1-l5">Recapitulare: de la date la aplicație</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-2">
+<h3><span class="num">Modulul 2</span>Cum lucrează un chatbot</h3>
+<p class="goal">După acest modul știi să spui ce primește modelul, cum produce textul și de ce răspunsurile variază.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-2/lectia-1.html" data-key="curs-m2-l1">Ce e în spatele unui chatbot</a></li>
+<li><span class="n">2</span><a href="modul-2/lectia-2.html" data-key="curs-m2-l2">Bucată cu bucată: tokenii</a></li>
+<li><span class="n">3</span><a href="modul-2/lectia-3.html" data-key="curs-m2-l3">Ce primește modelul</a></li>
+<li><span class="n">4</span><a href="modul-2/lectia-4.html" data-key="curs-m2-l4">Aceeași întrebare, răspunsuri diferite</a></li>
+<li><span class="n">5</span><a href="modul-2/lectia-5.html" data-key="curs-m2-l5">Recapitulare: o seară cu asistentul</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-3">
+<h3><span class="num">Modulul 3</span>Când greșește AI</h3>
+<p class="goal">După acest modul știi să recunoști o halucinație, să verifici o sursă și să nu te lași convins doar de tonul sigur al unui răspuns sau de realismul unei imagini.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-3/lectia-1.html" data-key="curs-m3-l1">De ce inventează un chatbot lucruri?</a></li>
+<li><span class="n">2</span><a href="modul-3/lectia-2.html" data-key="curs-m3-l2">Cum verifici o sursă în 3 minute</a></li>
+<li><span class="n">3</span><a href="modul-3/lectia-3.html" data-key="curs-m3-l3">Când răspunsul pare prea sigur</a></li>
+<li><span class="n">4</span><a href="modul-3/lectia-4.html" data-key="curs-m3-l4">Imagini, voci și clipuri false</a></li>
+<li><span class="n">5</span><a href="modul-3/lectia-5.html" data-key="curs-m3-l5">Recapitulare: cazul complet</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-4">
+<h3><span class="num">Modulul 4</span>Cum îl folosești în siguranță</h3>
+<p class="goal">După acest modul știi să formulezi o cerere clară, să eviți să dai date personale și ce prevede, pe scurt, AI Act.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-4/lectia-1.html" data-key="curs-m4-l1">Cum ceri clar</a></li>
+<li><span class="n">2</span><a href="modul-4/lectia-2.html" data-key="curs-m4-l2">Instrucțiunile pe care nu le vezi</a></li>
+<li><span class="n">3</span><a href="modul-4/lectia-3.html" data-key="curs-m4-l3">Ce nu trimiți unui chatbot</a></li>
+<li><span class="n">4</span><a href="modul-4/lectia-4.html" data-key="curs-m4-l4">AI Act, pe scurt</a></li>
+<li><span class="n">5</span><a href="modul-4/lectia-5.html" data-key="curs-m4-l5">Recapitulare: asistentul la birou</a></li>
+</ol>
+</section>
+
+<h2 id="nivelul-2">Nivelul 2 · De la model la agent</h2>
+<p class="level-sub">Intermediar.</p>
+<ul class="level-intro">
+<li><b>Pentru cine:</b> cine a terminat nivelul 1 sau folosește deja asistenți AI și vrea să înțeleagă agenții.</li>
+<li><b>Ce câștigi:</b> știi ce poate face un agent singur, ce face doar cu aprobarea ta și cum verifici că a lucrat bine.</li>
+<li><b>Cât durează:</b> 4 module, 20 de lecții, în jur de trei ore și jumătate; termenii de la nivelul 1 sunt folosiți fără să fie explicați din nou.</li>
+</ul>
+
+<section class="mod" id="modul-5">
+<h3><span class="num">Modulul 5</span>Unelte și agenți</h3>
+<p class="goal">După acest modul știi să deosebești un chatbot de un agent și să descrii bucla observă–alege–acționează.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-5/lectia-1.html" data-key="curs-m5-l1">Chatbot sau agent?</a></li>
+<li><span class="n">2</span><a href="modul-5/lectia-2.html" data-key="curs-m5-l2">Cum „face” un model ceva</a></li>
+<li><span class="n">3</span><a href="modul-5/lectia-3.html" data-key="curs-m5-l3">Observă, alege, acționează</a></li>
+<li><span class="n">4</span><a href="modul-5/lectia-4.html" data-key="curs-m5-l4">Când agentul o ia pe drumul greșit</a></li>
+<li><span class="n">5</span><a href="modul-5/lectia-5.html" data-key="curs-m5-l5">Recapitulare: de la chatbot la agent</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-6">
+<h3><span class="num">Modulul 6</span>Memorie și căutare</h3>
+<p class="goal">După acest modul știi să explici cum răspunde un asistent din documentele tale, ce ține minte între conversații și unde pot apărea greșeli.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-6/lectia-1.html" data-key="curs-m6-l1">Răspunsuri din documentele tale</a></li>
+<li><span class="n">2</span><a href="modul-6/lectia-2.html" data-key="curs-m6-l2">Cum găsește bucata potrivită</a></li>
+<li><span class="n">3</span><a href="modul-6/lectia-3.html" data-key="curs-m6-l3">Când căutarea dă greș</a></li>
+<li><span class="n">4</span><a href="modul-6/lectia-4.html" data-key="curs-m6-l4">Ce ține minte asistentul</a></li>
+<li><span class="n">5</span><a href="modul-6/lectia-5.html" data-key="curs-m6-l5">Recapitulare: căutarea în documentele firmei</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-7">
+<h3><span class="num">Modulul 7</span>Cum ții un agent sub control</h3>
+<p class="goal">După acest modul știi să alegi ce poate face un agent singur și ce cere aprobarea ta. Înțelegi și de ce regulile importante nu pot sta doar în instrucțiunile lui.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-7/lectia-1.html" data-key="curs-m7-l1">Cât acces îi dai</a></li>
+<li><span class="n">2</span><a href="modul-7/lectia-2.html" data-key="curs-m7-l2">Ce se mai poate anula</a></li>
+<li><span class="n">3</span><a href="modul-7/lectia-3.html" data-key="curs-m7-l3">Unde intervine omul</a></li>
+<li><span class="n">4</span><a href="modul-7/lectia-4.html" data-key="curs-m7-l4">Reguli care nu stau doar în text</a></li>
+<li><span class="n">5</span><a href="modul-7/lectia-5.html" data-key="curs-m7-l5">Recapitulare: un agent cu frâne</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-8">
+<h3><span class="num">Modulul 8</span>De unde știi că funcționează</h3>
+<p class="goal">După acest modul știi să ceri o dovadă, nu o declarație, și să verifici care e rezultatul final.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-8/lectia-1.html" data-key="curs-m8-l1">„Gata” nu e o dovadă</a></li>
+<li><span class="n">2</span><a href="modul-8/lectia-2.html" data-key="curs-m8-l2">Cine verifică și la ce se uită</a></li>
+<li><span class="n">3</span><a href="modul-8/lectia-3.html" data-key="curs-m8-l3">Corect ca formă, greșit ca valoare</a></li>
+<li><span class="n">4</span><a href="modul-8/lectia-4.html" data-key="curs-m8-l4">Pe câte cazuri l-ai încercat?</a></li>
+<li><span class="n">5</span><a href="modul-8/lectia-5.html" data-key="curs-m8-l5">Recapitulare: un agent a cărui muncă o verifici</a></li>
+</ol>
+</section>
+
+<h2 id="nivelul-3">Nivelul 3 · Construiești și evaluezi</h2>
+<p class="level-sub">Avansat, fără cod.</p>
+<ul class="level-intro">
+<li><b>Pentru cine:</b> cine ia decizii despre un agent, îl testează sau îl urmărește după ce e pus în funcțiune, fără să scrie codul lui.</li>
+<li><b>Ce câștigi:</b> știi să faci un agent fiabil, să-l evaluezi corect și să-l lansezi cu cale de întoarcere.</li>
+<li><b>Cât durează:</b> 4 module, 20 de lecții, în jur de trei ore și jumătate; presupune nivelurile 1 și 2.</li>
+</ul>
+
+<section class="mod" id="modul-9">
+<h3><span class="num">Modulul 9</span>Fiabilitate</h3>
+<p class="goal">După acest modul știi să faci ca o operație întreruptă să poată fi reluată fără să se facă de două ori.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-9/lectia-1.html" data-key="curs-m9-l1">Când nu știi dacă a mers</a></li>
+<li><span class="n">2</span><a href="modul-9/lectia-2.html" data-key="curs-m9-l2">Aceeași factură, de două ori?</a></li>
+<li><span class="n">3</span><a href="modul-9/lectia-3.html" data-key="curs-m9-l3">Reîncearcă, dar cu măsură</a></li>
+<li><span class="n">4</span><a href="modul-9/lectia-4.html" data-key="curs-m9-l4">De unde reia agentul după o oprire</a></li>
+<li><span class="n">5</span><a href="modul-9/lectia-5.html" data-key="curs-m9-l5">Recapitulare: factura și conexiunea întreruptă</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-10">
+<h3><span class="num">Modulul 10</span>Evaluare riguroasă</h3>
+<p class="goal">După acest modul știi să compari corect două versiuni ale unui agent și să spui cât de sigur e rezultatul.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-10/lectia-1.html" data-key="curs-m10-l1">Mai bună decât ce?</a></li>
+<li><span class="n">2</span><a href="modul-10/lectia-2.html" data-key="curs-m10-l2">Același test, alt scor</a></li>
+<li><span class="n">3</span><a href="modul-10/lectia-3.html" data-key="curs-m10-l3">Cât de sigur e rezultatul?</a></li>
+<li><span class="n">4</span><a href="modul-10/lectia-4.html" data-key="curs-m10-l4">Scorul care a crescut prea frumos</a></li>
+<li><span class="n">5</span><a href="modul-10/lectia-5.html" data-key="curs-m10-l5">Recapitulare: noua versiune e cu adevărat mai bună?</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-11">
+<h3><span class="num">Modulul 11</span>Evaluatori automați</h3>
+<p class="goal">După acest modul știi să folosești un LLM ca evaluator și să compari notele pe care le dă cu cele date de oameni, înainte să te bazezi pe ele.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-11/lectia-1.html" data-key="curs-m11-l1">Cine dă nota?</a></li>
+<li><span class="n">2</span><a href="modul-11/lectia-2.html" data-key="curs-m11-l2">Notele lui, notele oamenilor</a></li>
+<li><span class="n">3</span><a href="modul-11/lectia-3.html" data-key="curs-m11-l3">Ce preferă evaluatorul</a></li>
+<li><span class="n">4</span><a href="modul-11/lectia-4.html" data-key="curs-m11-l4">Când nota devine țintă</a></li>
+<li><span class="n">5</span><a href="modul-11/lectia-5.html" data-key="curs-m11-l5">Recapitulare: un LLM evaluează alt LLM</a></li>
+</ol>
+</section>
+
+<section class="mod" id="modul-12">
+<h3><span class="num">Modulul 12</span>Agentul în funcțiune</h3>
+<p class="goal">După acest modul știi cum pui un agent în funcțiune pas cu pas, ce urmărești după lansare și cum revii la versiunea anterioară când ceva merge prost.</p>
+<ol class="lessons">
+<li><span class="n">1</span><a href="modul-12/lectia-1.html" data-key="curs-m12-l1">Întâi în umbră</a></li>
+<li><span class="n">2</span><a href="modul-12/lectia-2.html" data-key="curs-m12-l2">Ce urmărești după lansare</a></li>
+<li><span class="n">3</span><a href="modul-12/lectia-3.html" data-key="curs-m12-l3">Când lumea se schimbă</a></li>
+<li><span class="n">4</span><a href="modul-12/lectia-4.html" data-key="curs-m12-l4">Înapoi și înainte, în siguranță</a></li>
+<li><span class="n">5</span><a href="modul-12/lectia-5.html" data-key="curs-m12-l5">Recapitulare: agentul nou pus în funcțiune</a></li>
+</ol>
+</section>
+
+</main>
+<footer class="ss" data-ssv="4"><div class="ss-scrie"><p class="ss-q">Ai găsit o greșeală sau ai o întrebare?</p><button type="button" class="ss-btn" id="ssBtn" aria-expanded="false" aria-controls="ssForm" hidden>Scrie-mi</button></div><form id="ssForm" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value=""><input type="hidden" name="_subject" value="Lexiconul agenților AI"><label class="ss-cap" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label><label class="ss-lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>E-mail (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label><div class="ss-lat ss-tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la autor prin Formspree. Datele se folosesc doar pentru răspuns. Te rog să nu incluzi linkuri: formularul le blochează pe cele pe care le recunoaște. Pentru o sursă, scrie titlul ei.</p></div></form><p class="ss-stare" role="status" tabindex="-1"></p><p class="ss-nav"><a href="https://ovidiuboticiu.github.io/lexicon-ai/">Lexiconul agenților AI</a> · <a href="https://ovidiuboticiu.github.io/ai-pas-cu-pas/">AI pas cu pas</a> · <a href="https://ovidiuboticiu.github.io/laboratorul-ai/">Laboratorul AI</a> · <a href="https://ovidiuboticiu.github.io/lexicon-ai/start.html">De unde începi?</a> · <a href="https://ovidiuboticiu.github.io/lexicon-ai/cum-a-fost-facut.html">Cum a fost făcut</a> · <a href="https://ovidiuboticiu.github.io/lexicon-ai/licenta.html">Licență</a> · <a href="https://ovidiuboticiu.github.io/lexicon-ai/confidentialitate.html">Confidențialitate</a> · <a href="https://ovidiuboticiu.github.io/">Ovidiu Boticiu – experimente AI</a> · © Ovidiu Boticiu</p></footer>
+<script>
+// starea fiecărei lecții, salvată de lecție pe acest dispozitiv: {step, done}
+// funcție separată, ca varianta într-un singur fișier s-o poată reapela la întoarcerea în cuprins
+function cursProgress(){
+  document.querySelectorAll('.st.dyn,.mp.dyn').forEach(x=>x.remove());
+  const links=[...document.querySelectorAll('ol.lessons a[data-key]')];
+  let done=0,started=null,last=-1,lastT=0;
+  const S=links.map((a,k)=>{
+    let s={};try{s=JSON.parse(localStorage.getItem(a.dataset.key)||'{}')||{};}catch(e){}
+    const st=document.createElement('span');st.className='st dyn';
+    if(s.done){st.textContent='✓ terminată';st.classList.add('done');done++;}
+    else if(s.step){st.textContent='începută';if(!started)started=a;}
+    if(st.textContent)a.after(st);
+    if(s.t>lastT){lastT=s.t;last=k;}  // t: ultima deschidere a lecției (lecțiile salvate înainte de această versiune nu au t)
+    return s;
+  });
+  // progres pe modul, lângă „Modulul N”
+  document.querySelectorAll('section.mod').forEach(m=>{
+    const ls=[...m.querySelectorAll('ol.lessons a[data-key]')];if(!ls.length)return;
+    const d=ls.filter(a=>S[links.indexOf(a)].done).length;if(!d)return;
+    const sp=document.createElement('span');sp.className='mp dyn'+(d===ls.length?' full':'');
+    sp.textContent=d===ls.length?'· ✓ terminat':'· '+d+' din '+ls.length;
+    m.querySelector('.num').appendChild(sp);
+  });
+  // de unde continui: ultima lecție deschisă, dacă nu e terminată; altfel prima neterminată de după ea
+  let go=null,again=false;
+  if(last>=0){
+    if(!S[last].done){go=links[last];again=true;}
+    else go=links.slice(last+1).find(a=>!S[links.indexOf(a)].done)||links.find(a=>!S[links.indexOf(a)].done)||null;
+  }else{go=started||links.find(a=>!S[links.indexOf(a)].done)||null;again=!!started;}
+  const p=document.getElementById('progress'),c=document.getElementById('cont');
+  p.hidden=!(done||started||last>=0);
+  if(!p.hidden)p.innerHTML=done===links.length?'<b>Ai terminat toate cele '+links.length+' de lecții</b> pe acest dispozitiv.':'<b>'+done+' din '+((x)=>x+(x%100>=20||x>0&&x%100===0?' de':''))(links.length)+'</b> lecții sunt terminate pe acest dispozitiv.';
+  c.hidden=!(go&&!p.hidden);
+  if(!c.hidden){
+    const m=go.dataset.key.match(/m(\d+)-l(\d+)/);
+    c.href=go.getAttribute('href');
+    c.textContent=again?'Continuă de unde ai rămas':'Continuă cu lecția următoare';
+    const sm=document.createElement('small');sm.textContent='Modulul '+m[1]+', lecția '+m[2]+': '+go.textContent;c.appendChild(sm);
+  }
+}
+cursProgress();
+</script>
+<script>(function(){
+  var btn=document.getElementById('afBtn'),menu=document.getElementById('afMenu');if(!btn||!menu)return;
+  var d=document.documentElement,items=[].slice.call(menu.querySelectorAll('[data-af]'));
+  function get(k,def){try{return localStorage.getItem(k)||def;}catch(e){return def;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  var cur={text:get('afisare-text','normal'),tema:get('afisare-tema',get('lexicon-theme','auto'))};
+  if(['auto','light','dark'].indexOf(cur.tema)<0)cur.tema='auto';if(['normal','mare','foarte-mare'].indexOf(cur.text)<0)cur.text='normal';
+  function apply(){
+    if(cur.tema==='light'||cur.tema==='dark')d.dataset.theme=cur.tema;else delete d.dataset.theme;
+    if(cur.text==='mare'||cur.text==='foarte-mare')d.dataset.text=cur.text;else delete d.dataset.text;
+    items.forEach(function(it){it.setAttribute('aria-checked',String(cur[it.dataset.af]===it.dataset.v));});
+    var t=menu.querySelector('[data-af="tema"][data-v="'+cur.tema+'"]')||menu.querySelector('[data-af="tema"]');
+    btn.querySelector('.af-ico').innerHTML=t.querySelector('.af-i').innerHTML;
+    var TX={normal:'normal',mare:'mare','foarte-mare':'foarte mare'},TM={auto:'automată',light:'luminoasă',dark:'întunecată'};
+    var lbl='Afișare: tema '+(TM[cur.tema]||'automată')+', text '+(TX[cur.text]||'normal');
+    btn.setAttribute('aria-label',lbl+'. Deschide meniul.');btn.title=lbl;
+  }
+  function open(){menu.hidden=false;btn.setAttribute('aria-expanded','true');
+    var on=menu.querySelector('[aria-checked="true"]')||items[0];on.focus();}
+  function close(back){menu.hidden=true;btn.setAttribute('aria-expanded','false');if(back)btn.focus();}
+  btn.addEventListener('click',function(){menu.hidden?open():close(false);});
+  items.forEach(function(it){it.addEventListener('click',function(){
+    cur[it.dataset.af]=it.dataset.v;
+    if(it.dataset.af==='tema'){set('afisare-tema',cur.tema);set('lexicon-theme',cur.tema);}else set('afisare-text',cur.text);
+    apply();it.focus();});});
+  menu.addEventListener('keydown',function(e){
+    var i=items.indexOf(document.activeElement);
+    if(e.key==='Escape'){e.preventDefault();close(true);}
+    else if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus();}
+    else if(e.key==='Home'){e.preventDefault();items[0].focus();}
+    else if(e.key==='End'){e.preventDefault();items[items.length-1].focus();}
+    else if(e.key==='Tab'){close(false);}
+  });
+  document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))close(false);});
+  apply();
+})();</script>
+<script>(function(){var f=document.getElementById('ssForm');if(!f)return;
+var b=document.getElementById('ssBtn'),st=document.querySelector('.ss-stare'),tr=f.querySelector('[type=submit]');
+function deschide(da,fo){f.hidden=!da;b.setAttribute('aria-expanded',da?'true':'false');b.textContent=da?'Închide':'Scrie-mi';if(da&&fo)f.mesaj.focus();}
+b.hidden=false;b.addEventListener('click',function(){st.textContent='';deschide(f.hidden,true);});
+var LINK=/\b[a-z][a-z0-9+.-]*:\/\/|\bwww\.|(^|[^\w@.\/-])([a-z0-9-]+\.)+([a-z]{2,}\/|(com|ro|net|org|info|biz|eu|ru|cn|xyz|top|shop|site|online|link|click|app)(?![\w-]))/i;
+function spune(t){st.textContent=t;st.focus({preventScroll:true});st.scrollIntoView({block:'nearest'});}
+f.addEventListener('submit',function(e){e.preventDefault();st.textContent='';
+  if(!f.mesaj.value.trim()){f.mesaj.value='';f.reportValidity();return;}
+  if(LINK.test(f.mesaj.value)||LINK.test(f.nume.value)){spune('Mesajul nu a plecat, pentru că pare să conțină un link. Din motive de siguranță, linkurile nu sunt primite: scrie, te rog, titlul paginii sau al articolului.');return;}
+  // Adresa paginii pleacă doar de pe site; din fișierele descărcate (file:, cadrele lecțiilor) pleacă doar titlul.
+  var t=document.title,web=/^https?:$/.test(location.protocol);f.pagina.value=web?t+' ('+location.href.split(/[?#]/)[0]+')':t+' (fișier descărcat)';f._subject.value='Lexicon, curs, Laborator: '+t;
+  var date=new FormData(f),er=(date.get('email')||'').trim(),cimp=f.querySelectorAll('textarea,input:not([type=hidden])');
+  cimp.forEach(function(x){x.readOnly=true;});tr.disabled=true;tr.textContent='Se trimite…';
+  var c=new AbortController(),tm=setTimeout(function(){c.abort();},20000);
+  fetch(f.action,{method:'POST',body:date,headers:{Accept:'application/json'},signal:c.signal}).then(function(r){
+    if(r.ok){f.reset();deschide(false);spune(er?'Mulțumesc, mesajul a ajuns. Primești răspuns pe e-mail.':'Mulțumesc, mesajul a ajuns.');}
+    else if(r.status===422)spune('Mesajul nu a plecat. Verifică adresa de e-mail și încearcă din nou.');
+    else spune('Mesajul nu a plecat. Textul tău a rămas aici; încearcă din nou puțin mai târziu.');
+  }).catch(function(x){spune(x&&x.name==='AbortError'?'Serviciul de mesaje nu răspunde. Textul tău a rămas aici; încearcă din nou puțin mai târziu.':'Mesajul nu a plecat. Verifică legătura la internet și încearcă din nou. Textul tău a rămas aici.');
+  }).then(function(){clearTimeout(tm);cimp.forEach(function(x){x.readOnly=false;});tr.disabled=false;tr.textContent='Trimite mesajul';});
+});})();</script>
+</body>
+</html>
